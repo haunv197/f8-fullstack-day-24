@@ -44,24 +44,18 @@ renderUsers(users);
 
 let isDragging = false;
 let startX = 0;
-// let touchX = 0;
+let touchX = 0;
 
 const wrap = document.querySelector(".users");
 
 function handleMouseDown(e) {
-  console.log("handleMouseDown", e);
-
   const lastCard = wrap.querySelector(".user:last-child");
   if (!lastCard) return;
   if (!lastCard.contains(e.target)) return;
 
-  // console.log("handleMouseDown", e);
-
-  // console.log("mousedown", e.clientX);
   isDragging = true;
-  // startX = e.clientX ?? e.touches[0].clientX;
-  startX = e.clientX;
-  // console.log("startX", startX);
+  startX = e.clientX ?? e.touches[0].clientX;
+
   lastCard.style.transition = "none";
 }
 
@@ -69,11 +63,9 @@ function handleMouseMove(e) {
   if (!isDragging) return;
   const lastCard = wrap.querySelector(".user:last-child");
   if (!lastCard) return;
-  // console.log("handleMouseMove", e);
 
-  // touchX = e.clientX ?? e.touches[0].clientX;
-
-  const dx = e.clientX - startX;
+  touchX = e.clientX ?? e.touches[0].clientX;
+  const dx = touchX - startX;
   lastCard.style.transform = `translateX(${dx}px) rotate(${dx * 0.1}deg)`;
 }
 
@@ -84,10 +76,10 @@ function handleMouseUp(e) {
   const lastCard = wrap.querySelector(".user:last-child");
   if (!lastCard) return;
 
-  // console.log("touchX", touchX);
-  // console.log("startX", startX);
-  // console.log("dx", dx);
-  const dx = e.clientX - startX;
+  if (touchX == 0) {
+    return;
+  }
+  const dx = touchX - startX;
 
   if (Math.abs(dx) <= 100) {
     lastCard.style.transition = "0.3s";
@@ -101,10 +93,10 @@ function handleMouseUp(e) {
 
 // chỉ cho kéo card cuối cùng
 wrap.addEventListener("mousedown", handleMouseDown);
-// wrap.addEventListener("touchstart", handleMouseDown);
+wrap.addEventListener("touchstart", handleMouseDown);
 
 document.addEventListener("mousemove", handleMouseMove);
-// document.addEventListener("touchmove", handleMouseMove);
+document.addEventListener("touchmove", handleMouseMove);
 
 document.addEventListener("mouseup", handleMouseUp);
-// document.addEventListener("touchend", handleMouseUp);
+document.addEventListener("touchend", handleMouseUp);
