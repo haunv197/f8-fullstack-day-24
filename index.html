@@ -66,15 +66,26 @@
       position: absolute;
       left: 0;
       right: 0;
-      bottom: 0;
+      bottom: -2rem;
       display: flex;
       justify-self: center;
+      gap: 1rem;
+
     }
 
     .icons a {
       display: flex;
       font-size: 35px;
       text-decoration: none;
+      background-color: rgba(0, 0, 0, 0.2);
+      border-radius: 50%;
+      padding: 4px;
+      transition: 0.3s;
+    }
+
+    .icons a.active {
+      background-color: rgb(233 123 123);
+      transform: scale(1.1);
     }
   </style>
 
@@ -84,14 +95,14 @@
   <div class="wrapper">
     <div class="users">
     </div>
-    <!-- <div class="icons">
-      <a href="javascript:void(0)">
+    <div class="icons">
+      <a href="javascript:void(0)" class="sad">
         😢
       </a>
-      <a href="javascript:void(0)">
+      <a href="javascript:void(0)" class="happy">
         🥰
       </a>
-    </div> -->
+    </div>
   </div>
   <script src="./main.js"></script>
 </body>

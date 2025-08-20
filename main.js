@@ -47,6 +47,8 @@ let startX = 0;
 let touchX = 0;
 
 const wrap = document.querySelector(".users");
+const sad = document.querySelector(".sad");
+const happy = document.querySelector(".happy");
 
 function handleMouseDown(e) {
   const lastCard = wrap.querySelector(".user:last-child");
@@ -67,6 +69,11 @@ function handleMouseMove(e) {
   touchX = e.clientX ?? e.touches[0].clientX;
   const dx = touchX - startX;
   lastCard.style.transform = `translateX(${dx}px) rotate(${dx * 0.1}deg)`;
+  if (dx > 0) {
+    happy.classList.add("active");
+  } else if (dx < 0) {
+    sad.classList.add("active");
+  }
 }
 
 function handleMouseUp(e) {
@@ -80,6 +87,9 @@ function handleMouseUp(e) {
     return;
   }
   const dx = touchX - startX;
+
+  happy.classList.remove("active");
+  sad.classList.remove("active");
 
   if (Math.abs(dx) <= 100) {
     lastCard.style.transition = "0.3s";
