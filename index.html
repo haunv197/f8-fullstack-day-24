@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tinter - by Hau Van</title>
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+    }
+
+    .users {
+      max-width: 280px;
+      margin: 0 auto;
+      position: relative;
+      margin-top: 2rem;
+
+    }
+
+    .user {
+      display: flex;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      aspect-ratio: 280 / 350;
+      cursor: pointer;
+    }
+
+    .user h3 {
+      position: absolute;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      left: 0;
+      right: 0;
+      color: #fff;
+      margin: 0;
+      padding: 1rem;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    .user img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+    }
+  </style>
+
+</head>
+
+<body>
+  <div class="users">
+
+  </div>
+  <script src="./main.js"></script>
+</body>
+
+</html>

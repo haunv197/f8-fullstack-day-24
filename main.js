@@ -1,0 +1,110 @@
+const users = [
+  {
+    name: "Nguyen Van Son",
+    age: 21,
+    image: "./image/image-1.jpg",
+  },
+  {
+    name: "Vu Quoc Dung",
+    age: 26,
+    image: "./image/image-2.jpg",
+  },
+  {
+    name: "Hau Nguyen Van",
+    age: 28,
+    image: "./image/image-3.jpg",
+  },
+  {
+    name: "Oanh Doan",
+    age: 24,
+    image: "./image/image-4.jpg",
+  },
+  {
+    name: "Son Dang",
+    age: 32,
+    image: "./image/image-5.jpg",
+  },
+];
+
+function renderUsers(users) {
+  const usersElement = document.querySelector(".users");
+  const userItem = users
+    .map((user) => {
+      return `
+    <div class="user">
+      <img src="${user.image}" alt="${user.name}"  draggable="false">
+      <h3>${user.name}, ${user.age}</h3>
+    </div>`;
+    })
+    .join("");
+  usersElement.innerHTML = userItem;
+}
+
+renderUsers(users);
+
+let isDragging = false;
+let startX = 0;
+// let touchX = 0;
+
+const wrap = document.querySelector(".users");
+
+function handleMouseDown(e) {
+  console.log("handleMouseDown", e);
+
+  const lastCard = wrap.querySelector(".user:last-child");
+  if (!lastCard) return;
+  if (!lastCard.contains(e.target)) return;
+
+  // console.log("handleMouseDown", e);
+
+  // console.log("mousedown", e.clientX);
+  isDragging = true;
+  // startX = e.clientX ?? e.touches[0].clientX;
+  startX = e.clientX;
+  // console.log("startX", startX);
+  lastCard.style.transition = "none";
+}
+
+function handleMouseMove(e) {
+  if (!isDragging) return;
+  const lastCard = wrap.querySelector(".user:last-child");
+  if (!lastCard) return;
+  // console.log("handleMouseMove", e);
+
+  // touchX = e.clientX ?? e.touches[0].clientX;
+
+  const dx = e.clientX - startX;
+  lastCard.style.transform = `translateX(${dx}px) rotate(${dx * 0.1}deg)`;
+}
+
+function handleMouseUp(e) {
+  if (!isDragging) return;
+  isDragging = false;
+
+  const lastCard = wrap.querySelector(".user:last-child");
+  if (!lastCard) return;
+
+  // console.log("touchX", touchX);
+  // console.log("startX", startX);
+  // console.log("dx", dx);
+  const dx = e.clientX - startX;
+
+  if (Math.abs(dx) <= 100) {
+    lastCard.style.transition = "0.3s";
+    lastCard.style.transform = `translateX(0) rotate(0deg)`;
+    lastCard.style.opacity = 1;
+  } else {
+    users.pop(); // loại phần tử cuối trong mảng
+    renderUsers(users); // render lại — KHÔNG cần gắn lại event
+  }
+}
+
+// chỉ cho kéo card cuối cùng
+wrap.addEventListener("mousedown", handleMouseDown);
+// wrap.addEventListener("touchstart", handleMouseDown);
+
+document.addEventListener("mousemove", handleMouseMove);
+// document.addEventListener("touchmove", handleMouseMove);
+
+document.addEventListener("mouseup", handleMouseUp);
+// document.addEventListener("touchend", handleMouseUp);
