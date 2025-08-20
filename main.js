@@ -74,6 +74,7 @@ function handleMouseMove(e) {
   } else if (dx < 0) {
     sad.classList.add("active");
   }
+  lastCard.style.opacity = (50 - Math.abs(dx) / 2) * 0.05;
 }
 
 function handleMouseUp(e) {
