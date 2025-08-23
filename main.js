@@ -1,3 +1,11 @@
+let isDragging = false;
+let startX = 0;
+let touchX = 0;
+
+const wrap = document.querySelector(".users");
+const sad = document.querySelector(".sad");
+const happy = document.querySelector(".happy");
+
 const users = [
   {
     name: "Nguyen Van Son",
@@ -38,18 +46,14 @@ function renderUsers(users) {
     })
     .join("");
   usersElement.innerHTML = userItem;
+
+  document.querySelectorAll(".user").forEach((user) => {
+    user.classList.add("show");
+  });
 }
 window.addEventListener("load", function () {
   renderUsers(users);
 });
-
-let isDragging = false;
-let startX = 0;
-let touchX = 0;
-
-const wrap = document.querySelector(".users");
-const sad = document.querySelector(".sad");
-const happy = document.querySelector(".happy");
 
 function handleMouseDown(e) {
   const lastCard = wrap.querySelector(".user:last-child");
