@@ -39,8 +39,9 @@ function renderUsers(users) {
     .join("");
   usersElement.innerHTML = userItem;
 }
-
-renderUsers(users);
+window.addEventListener("load", function () {
+  renderUsers(users);
+});
 
 let isDragging = false;
 let startX = 0;
@@ -70,8 +71,16 @@ function handleMouseMove(e) {
   const dx = touchX - startX;
   lastCard.style.transform = `translateX(${dx}px) rotate(${dx * 0.1}deg)`;
   if (dx > 0) {
+    lastCard.classList.add("happy");
+    lastCard.classList.remove("sad");
+
     happy.classList.add("active");
+    sad.classList.remove("active");
   } else if (dx < 0) {
+    lastCard.classList.add("sad");
+    lastCard.classList.remove("happy");
+
+    happy.classList.remove("active");
     sad.classList.add("active");
   }
   lastCard.style.opacity = (50 - Math.abs(dx) / 2) * 0.05;
@@ -92,13 +101,16 @@ function handleMouseUp(e) {
   happy.classList.remove("active");
   sad.classList.remove("active");
 
+  lastCard.classList.remove("happy", "sad");
+
   if (Math.abs(dx) <= 100) {
     lastCard.style.transition = "0.3s";
     lastCard.style.transform = `translateX(0) rotate(0deg)`;
     lastCard.style.opacity = 1;
   } else {
     users.pop(); // loại phần tử cuối trong mảng
-    renderUsers(users); // render lại — KHÔNG cần gắn lại event
+    lastCard.remove();
+    // renderUsers(users); // render lại — KHÔNG cần gắn lại event
   }
 }
 

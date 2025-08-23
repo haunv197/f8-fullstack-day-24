@@ -12,23 +12,32 @@
       box-sizing: border-box;
     }
 
+    html,
+    body {
+      overscroll-behavior: none;
+      /* Ngăn cuộn vượt quá */
+      overflow: hidden;
+      /* Nếu muốn chặn cuộn luôn */
+    }
+
     body {
       height: 100vh;
     }
 
     .wrapper {
-      width: 280px;
-      height: 350px;
       position: relative;
       margin: 0 auto;
+      padding: 3rem 1rem;
+      background: rgb(0 0 0 / 11%);
+      height: 100%;
     }
 
     .users {
-      max-width: 280px;
+      width: 430px;
+      max-width: 100%;
+      height: 100%;
       margin: 0 auto;
       position: relative;
-      margin-top: 2rem;
-
     }
 
     .user {
@@ -37,7 +46,7 @@
       top: 0;
       left: 0;
       right: 0;
-      aspect-ratio: 280 / 350;
+      bottom: 0;
       cursor: pointer;
     }
 
@@ -66,7 +75,7 @@
       position: absolute;
       left: 0;
       right: 0;
-      bottom: -2rem;
+      bottom: 1.5rem;
       display: flex;
       justify-self: center;
       gap: 1rem;
@@ -84,8 +93,28 @@
     }
 
     .icons a.active {
-      background-color: rgb(233 123 123);
       transform: scale(1.1);
+
+    }
+
+    .icons .sad.active {
+      background-color: rgb(233 123 123);
+    }
+
+    .icons .happy.active {
+      background-color: rgb(134, 210, 141);
+    }
+
+    .user {
+      background-color: rgba(0, 0, 0, 0.05);
+    }
+
+    .user.happy {
+      border: 4px solid rgb(134, 210, 141);
+    }
+
+    .user.sad {
+      border: 4px solid rgb(233 123 123);
     }
   </style>
 
@@ -94,6 +123,8 @@
 <body>
   <div class="wrapper">
     <div class="users">
+      <div class="user">
+      </div>
     </div>
     <div class="icons">
       <a href="javascript:void(0)" class="sad">
