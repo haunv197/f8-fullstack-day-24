@@ -36,21 +36,17 @@ const users = [
 
 function renderUsers(users) {
   const usersElement = document.querySelector(".users");
-  const userItem = users
-    .map((user) => {
-      return `
-    <div class="user">
-      <img src="${user.image}" alt="${user.name}"  draggable="false">
+  users.forEach((user) => {
+    const div = document.createElement("div");
+    div.className = "user";
+    div.innerHTML = `
+      <img src="${user.image}" alt="${user.name}" draggable="false">
       <h3>${user.name}, ${user.age}</h3>
-    </div>`;
-    })
-    .join("");
-  usersElement.innerHTML = userItem;
-
-  document.querySelectorAll(".user").forEach((user) => {
-    user.classList.add("show");
+    `;
+    usersElement.appendChild(div);
   });
 }
+
 window.addEventListener("load", function () {
   renderUsers(users);
 });
