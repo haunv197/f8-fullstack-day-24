@@ -39,17 +39,29 @@ function renderUsers(users) {
   const userItem = users
     .map((user) => {
       return `
-    <div class="user">
+    <div class="user" style="opacity:0">
       <img src="${user.image}" alt="${user.name}"  draggable="false">
       <h3>${user.name}, ${user.age}</h3>
     </div>`;
     })
     .join("");
   usersElement.innerHTML = userItem;
+
+  const imgs = usersElement.querySelectorAll("img");
+  let loaded = 0;
+  imgs.forEach((img) => {
+    img.onload = () => {
+      loaded++;
+      if (loaded === imgs.length) {
+        usersElement
+          .querySelectorAll(".user")
+          .forEach((el) => (el.style.opacity = 1));
+      }
+    };
+  });
 }
-window.addEventListener("load", function () {
-  renderUsers(users);
-});
+
+renderUsers(users);
 
 function handleMouseDown(e) {
   const lastCard = wrap.querySelector(".user:last-child");
